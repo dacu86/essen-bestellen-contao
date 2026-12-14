@@ -1,0 +1,20 @@
+{% extends '@Contao/be_main.html.twig' %}
+
+{% block main_content %}
+    <div id="tl_buttons"><a href="{{ back }}" class="header_back" title="{{ t.back }}">{{ t.back }}</a></div>
+    <div class="tl_formbody_edit" id="ebsk-transfer" style="max-width:52rem;padding:1rem 1.2rem 2rem;line-height:1.5">
+        <style>#ebsk-transfer p{margin:0 0 .9rem}#ebsk-transfer a{text-decoration:underline}#ebsk-transfer .widget{margin:0 0 .8rem;padding:0}#ebsk-transfer textarea{height:7rem}</style>
+        <p>{{ t.intro }} <a href="https://essen-bestellen.com/partner?quelle=contao" target="_blank" rel="noopener">{{ t.more }}</a></p>
+            {% if error %}<p class="tl_error">{{ error }}</p>{% elseif before %}<p class="tl_info">{{ before }}</p>{% endif %}
+            <p>{{ sent }}</p>
+            <form method="post" class="tl_form">
+                <input type="hidden" name="REQUEST_TOKEN" value="{{ contao.request_token }}">
+                <div class="widget"><h3><label for="ebsk_name">{{ t.name }}</label></h3><input type="text" id="ebsk_name" name="name" class="tl_text" required maxlength="120" value="{{ form.name }}"></div>
+                <div class="widget"><h3><label for="ebsk_email">{{ t.email }}</label></h3><input type="email" id="ebsk_email" name="email" class="tl_text" required maxlength="200" value="{{ form.email }}"></div>
+                <div class="widget"><h3><label for="ebsk_phone">{{ t.phone }}</label></h3><input type="tel" id="ebsk_phone" name="phone" class="tl_text" required maxlength="30" value="{{ form.phone }}"></div>
+                <div class="widget"><h3><label for="ebsk_message">{{ t.message }}</label></h3><textarea id="ebsk_message" name="message" class="tl_textarea" rows="4" maxlength="2000">{{ form.message }}</textarea></div>
+                <div class="widget"><label><input type="checkbox" name="consent" value="1" required> {{ t.consent }}</label> <a href="https://essen-bestellen.com/datenschutz" target="_blank" rel="noopener">{{ t.privacy }}</a></div>
+                <div class="widget" style="margin-top:1rem"><button type="submit" class="tl_submit">{{ t.submit }}</button></div>
+            </form>
+    </div>
+{% endblock %}

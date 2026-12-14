@@ -1,0 +1,68 @@
+{% extends '@Contao/content_element/_ebsk_base.html.twig' %}
+{% from '@Contao/content_element/_ebsk_base.html.twig' import price %}
+
+{% block ebsk_class %}ebsk-menu{% endblock %}
+
+{% block ebsk %}
+    {% if options.filter is defined and filters %}
+        {% add 'ebsk_js' to body %}
+            <script src="{{ asset('bundles/essenbestellenspeisekarte/ebsk.js') }}" defer></script>
+        {% endadd %}
+        <div class="ebsk-filter" role="group" aria-label="{{ t.filterDishes }}">
+            <button type="button" class="ebsk-chip is-active" data-ebsk-filter="" aria-pressed="true">{{ t.all }}</button>
+            {% for f in filters %}
+                <button type="button" class="ebsk-chip" data-ebsk-filter="{{ f }}" aria-pressed="false">{{ t.labels[f] }}</button>
+            {% endfor %}
+        </div>
+    {% endif %}
+    {% if options.navigation is defined and categories|length > 1 %}
+        <nav class="ebsk-nav" aria-label="{{ t.categories }}">
+            {% for c in categories %}{% if c.name %}<a href="#ebsk-{{ c.id }}">{{ c.name }}</a>{% endif %}{% endfor %}
+        </nav>
+    {% endif %}
+    {% for c in categories %}
+        <section class="ebsk-cat" id="ebsk-{{ c.id }}">
+            {% if c.name %}<h3 class="ebsk-cat-name">{{ c.name }}</h3>{% endif %}
+            {% if c.zeiten.text|default %}
+                <p class="ebsk-cat-times{{ c.available ? '' : ' is-off' }}">{{ t.only|format(c.zeiten.text) }}</p>
+            {% endif %}
+            <ul class="ebsk-dishes">
+                {% for g in c.gerichte %}
+                    <li class="ebsk-dish{{ g.ausverkauft|default ? ' is-soldout' }}" data-ebsk-labels="{{ g.merkmale|join(' ') }}">
+                        {% if options.images is defined and g.bild|default %}
+                            <figure class="ebsk-dish-image">
+                                <img src="{{ g.bild }}" alt="{{ g.name }}" loading="lazy" decoding="async" width="160" height="160">
+                                {% if g.bildSymbol|default %}<figcaption>{{ t.symbolicImage }}</figcaption>{% endif %}
+                            </figure>
+                        {% endif %}
+                        <div class="ebsk-dish-body">
+                            <div class="ebsk-dish-head">
+                                <span class="ebsk-dish-name">{{ g.name }}</span>
+                                {% for l in g.merkmale %}<span class="ebsk-label ebsk-label-{{ l }}">{{ t.labels[l] }}</span> {% endfor %}
+                                {% if g.ausverkauft|default %}<span class="ebsk-label ebsk-label-soldout">{{ t.soldOut }}</span>{% endif %}
+                                {% if not g.varianten %}<span class="ebsk-dish-price">{{ price(g.preis, decimal) }}</span>{% endif %}
+                            </div>
+                            {% if g.beschreibung|default %}<p class="ebsk-dish-desc">{{ g.beschreibung }}</p>{% endif %}
+                            {% if g.varianten %}
+                                <ul class="ebsk-variants">
+                                    {% for v in g.varianten %}<li><span>{{ v.name }}</span><span class="ebsk-dish-price">{{ price(v.preis, decimal) }}</span></li>{% endfor %}
+                                </ul>
+                            {% endif %}
+                            {% if options.allergens is defined %}
+                                {% set parts = [] %}
+                                {% if g.allergene|default %}{% set parts = parts|merge([t.allergensList|format(g.allergene|map(a => t.allergens[a]|default(a))|join(', '))]) %}{% endif %}
+                                {% if g.zusatzstoffe|default %}{% set parts = parts|merge([t.additivesList|format(g.zusatzstoffe|map(a => t.additives[a]|default(a))|join(', '))]) %}{% endif %}
+                                {% if g.weitereHinweise|default %}{% set parts = parts|merge([g.weitereHinweise]) %}{% endif %}
+                                {% if parts %}<p class="ebsk-dish-allergens">{{ parts|join(' · ') }}</p>{% endif %}
+                            {% endif %}
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endfor %}
+    {% if options.button is defined and order_url %}
+        <p class="ebsk-menu-order"><a class="ebsk-button" href="{{ order_url }}" target="_blank" rel="noopener">{{ t.orderOnline }}</a></p>
+    {% endif %}
+    {% if schema %}<script type="application/ld+json">{{ schema|raw }}</script>{% endif %}
+{% endblock %}

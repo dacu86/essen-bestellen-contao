@@ -1,0 +1,26 @@
+# Contao-Testumgebung für die Erweiterung. Die Contao-Dateien liegen außerhalb des Repos (CONTAO_ORT, viel Platz nötig).
+#   CONTAO_ORT=/pfad docker compose up -d      → http://localhost:8091/contao
+name: ebsk-contao
+services:
+  db:
+    image: mariadb:11
+    environment: { MARIADB_DATABASE: contao, MARIADB_USER: contao, MARIADB_PASSWORD: contao, MARIADB_ROOT_PASSWORD: root }
+    volumes: ["${CONTAO_ORT:?}/db:/var/lib/mysql"]
+  web:
+    build: .
+    user: "1000:1000"
+    depends_on: [db]
+    ports: ["8091:8091"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    environment:
+      DATABASE_URL: "mysql://contao:contao@db:3306/contao"
+      APP_ENV: dev
+      APP_SECRET: nur-fuer-tests
+      # Die Erweiterung fragt im Test die lokale Plattform statt der echten Seite.
+      EBSK_API_URL: "http://host.docker.internal:3030/api/v1/karte"
+      EBSK_TRANSFER_URL: "http://host.docker.internal:3030/api/v1/uebernahme"
+    volumes:
+      - "${CONTAO_ORT:?}/contao:/var/www/contao"
+      - "${CONTAO_ORT:?}/cache:/cache"
+      - "..:/bundle"
+    command: php -d memory_limit=1G -S 0.0.0.0:8091 -t public /bundle/dev/router.php

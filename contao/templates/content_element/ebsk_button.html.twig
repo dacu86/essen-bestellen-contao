@@ -1,0 +1,7 @@
+{% extends '@Contao/content_element/_ebsk_base.html.twig' %}
+
+{% block ebsk_class %}{{ floating ? 'ebsk-floating' : 'ebsk-button-wrap' }}{% endblock %}
+
+{% block ebsk %}
+    <a class="ebsk-button" href="{{ order_url }}" target="_blank" rel="noopener">{{ text }}</a>
+{% endblock %}

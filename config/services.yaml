@@ -1,0 +1,16 @@
+parameters:
+    ebsk.api_url_default: 'https://essen-bestellen.com/api/v1/karte'
+    ebsk.transfer_url_default: 'https://essen-bestellen.com/api/v1/uebernahme'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            # Both addresses can be overridden with environment variables (for tests).
+            string $apiUrl: '%env(default:ebsk.api_url_default:EBSK_API_URL)%'
+            string $transferUrl: '%env(default:ebsk.transfer_url_default:EBSK_TRANSFER_URL)%'
+
+    EssenBestellen\SpeisekarteBundle\:
+        resource: '../src/'
+        exclude: ['../src/ContaoManager/', '../src/EssenBestellenSpeisekarteBundle.php', '../src/Data/Hours.php', '../src/Data/Lists.php']

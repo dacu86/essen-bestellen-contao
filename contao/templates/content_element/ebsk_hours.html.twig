@@ -1,0 +1,21 @@
+{% extends '@Contao/content_element/_ebsk_base.html.twig' %}
+
+{% block ebsk_class %}ebsk-hours{% endblock %}
+
+{% block ebsk %}
+    {% if status %}<p class="ebsk-status {{ status.open ? 'is-open' : 'is-closed' }}">{{ status.text }}</p>{% endif %}
+    <table class="ebsk-hours-table">
+        <tbody>
+            {% for d in week %}<tr{% if d.today %} class="is-today"{% endif %}><th scope="row">{{ d.name }}</th><td>{{ d.times }}</td></tr>{% endfor %}
+        </tbody>
+    </table>
+    {% if holiday %}<p class="ebsk-holiday">{{ holiday }}</p>{% endif %}
+    {% if special %}
+        <p class="ebsk-special-title">{{ t.differentHours }}</p>
+        <table class="ebsk-hours-table ebsk-special">
+            <tbody>
+                {% for s in special %}<tr><th scope="row">{{ s.day }}</th><td>{{ s.times }}</td></tr>{% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends '@Contao/content_element/_base.html.twig' %}
+
+{# Shared frame of all elements: style sheet, accent colour and the set-up hint for the back end. #}
+{% block content %}
+    {% add 'ebsk_css' to stylesheets %}
+        <link rel="stylesheet" href="{{ asset('bundles/essenbestellenspeisekarte/ebsk.css') }}">
+    {% endadd %}
+    {% if hint %}
+        <p class="ebsk-hint">{{ hint }}</p>
+    {% else %}
+        <div class="ebsk {{ block('ebsk_class') }}"{% if color %} style="--ebsk-accent:{{ color }}"{% endif %}>
+            {% block ebsk %}{% endblock %}
+        </div>
+    {% endif %}
+{% endblock %}
+
+{% macro price(cents, decimal) -%}
+    {{ (cents / 100)|number_format(2, decimal, decimal == ',' ? '.' : ',') }} €
+{%- endmacro %}

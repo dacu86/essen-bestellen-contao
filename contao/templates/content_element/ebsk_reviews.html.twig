@@ -1,0 +1,18 @@
+{% extends '@Contao/content_element/_ebsk_base.html.twig' %}
+
+{% block ebsk_class %}ebsk-reviews{% endblock %}
+
+{% macro stars(n, t) -%}
+    <span class="ebsk-stars" role="img" aria-label="{{ t.stars|format(n) }}">{% for i in 1..5 %}{{ i <= n ? '★' : '☆' }}{% endfor %}</span>
+{%- endmacro %}
+
+{% block ebsk %}
+    <p class="ebsk-reviews-sum">{{ _self.stars(average_stars, t) }} {{ summary }}</p>
+    {% if reviews %}
+        <ul class="ebsk-reviews-list">
+            {% for r in reviews %}
+                <li>{{ _self.stars(r.stars, t) }} <span class="ebsk-review-name">{{ r.name }}</span>{% if r.text %}<p>{{ r.text }}</p>{% endif %}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endblock %}
