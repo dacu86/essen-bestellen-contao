@@ -11,10 +11,13 @@ $GLOBALS['TL_DCA']['tl_ebsk_dish'] = [
         'dataContainer' => DC_Table::class,
         'ptable' => 'tl_ebsk_category',
         'enableVersioning' => true,
+        // No separate create/update/delete rights per user group: access to the module is enough.
+        'permissions' => [],
         'sql' => ['keys' => ['id' => 'primary', 'pid,published,sorting' => 'index']],
     ],
     'list' => [
         'sorting' => ['mode' => DataContainer::MODE_PARENT, 'fields' => ['sorting'], 'headerFields' => ['title'], 'panelLayout' => 'search,limit'],
+        'label' => ['fields' => ['title'], 'format' => '%s'],
         'operations' => ['edit', 'copy', 'cut', 'delete', 'toggle', 'show'],
     ],
     'palettes' => ['default' => '{title_legend},title,price,description,variants;{allergen_legend},allergens,additives,notes,labels;{image_legend},image;{publish_legend},soldout,published'],
@@ -36,3 +39,11 @@ $GLOBALS['TL_DCA']['tl_ebsk_dish'] = [
         'published' => ['toggle' => true, 'inputType' => 'checkbox', 'eval' => ['tl_class' => 'w50'], 'sql' => ['type' => 'boolean', 'default' => true]],
     ],
 ];
+
+// Whoever may open the module may maintain the menu, without ticking every field in the user group.
+foreach ($GLOBALS['TL_DCA']['tl_ebsk_dish']['fields'] as $name => &$field) {
+    if (isset($field['inputType']) && !\in_array($name, [], true)) {
+        $field['exclude'] = false;
+    }
+}
+unset($field);

@@ -12,6 +12,8 @@ $GLOBALS['TL_DCA']['tl_ebsk_menu'] = [
         'dataContainer' => DC_Table::class,
         'ctable' => ['tl_ebsk_category'],
         'enableVersioning' => true,
+        // No separate create/update/delete rights per user group: access to the module is enough.
+        'permissions' => [],
         'sql' => ['keys' => ['id' => 'primary']],
     ],
     'list' => [
@@ -63,3 +65,12 @@ $GLOBALS['TL_DCA']['tl_ebsk_menu'] = [
         'transferTime' => ['eval' => ['doNotCopy' => true], 'sql' => 'int(10) unsigned NOT NULL default 0'],
     ],
 ];
+
+// Whoever may open the module may maintain the menu, without ticking every field in the user group.
+// Only the source of the menu and the key stay reserved for users who were given these fields.
+foreach ($GLOBALS['TL_DCA']['tl_ebsk_menu']['fields'] as $name => &$field) {
+    if (isset($field['inputType']) && !\in_array($name, ['mode', 'apiKey'], true)) {
+        $field['exclude'] = false;
+    }
+}
+unset($field);

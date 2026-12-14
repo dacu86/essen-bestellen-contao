@@ -51,5 +51,13 @@ Zeiten-Logik ohne Contao prüfen: `php dev/pruefung.php`
 
 ## Stand
 
-Geprüft auf Contao 5.7.18 mit PHP 8.3. Für Contao 6.0 ist die Erweiterung vorbereitet (nur Twig, keine
-Annotationen, Eingaben werden versionsabhängig gelesen), aber dort noch nicht getestet.
+Geprüft auf Contao 5.7.18 mit PHP 8.3 und auf Contao 6.0.8 mit PHP 8.4: Installation, Verwaltung
+(Speisekarten, Kategorien, Gerichte, Schlüssel verbinden, Anfrage senden) und Ausgabe der vier Elemente.
+Rechte für Benutzer ohne Admin-Status, Produktivmodus und Gerichtbilder wurden nur auf 5.7 geprüft.
+
+Rechte: Für die Speisekarte genügt der Zugriff auf das Backend-Modul „Speisekarte“; einzelne Feldrechte
+sind nicht nötig. Betriebsart und Schlüssel bleiben Administratoren vorbehalten. Für die Inhaltselemente
+gelten wie üblich die Feldrechte von `tl_content`.
+
+Die Texte in `dev/testdaten.sql` sind so kodiert, wie Contao 5 sie speichert. Contao 6 speichert Eingaben
+unkodiert; dort die Testdaten über die Verwaltung anlegen.

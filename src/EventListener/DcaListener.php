@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace EssenBestellen\SpeisekarteBundle\EventListener;
 
 use Contao\CoreBundle\DataContainer\DataContainerOperation;
+use Contao\CoreBundle\DataContainer\RecordLabel;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsCallback;
 use Contao\DataContainer;
 use Contao\StringUtil;
@@ -27,6 +28,12 @@ class DcaListener
     private function error(string $key, string ...$args): \Exception
     {
         return new \Exception(\sprintf($GLOBALS['TL_LANG']['EBSK']['errors'][$key], ...$args));
+    }
+
+    /** Labels of list rows contain markup. Contao 6 wants that said explicitly, Contao 5 takes the string as it is. */
+    private function html(string $html): RecordLabel|string
+    {
+        return class_exists(RecordLabel::class) ? RecordLabel::fromHtml($html) : $html;
     }
 
     // ----- dish -----
@@ -70,8 +77,8 @@ class DcaListener
         return $value ? date('Y-m-d') : '';
     }
 
-    #[AsCallback(table: 'tl_ebsk_dish', target: 'list.sorting.child_record')]
-    public function dishRow(array $row): string
+    #[AsCallback(table: 'tl_ebsk_dish', target: 'list.label.label')]
+    public function dishRow(array $row): RecordLabel|string
     {
         $variants = Hours::parseVariants(Text::plain($row['variants'])) ?? [];
         $price = $variants ? min(array_column($variants, 'preis')) : (int) $row['price'];
@@ -80,23 +87,23 @@ class DcaListener
             $labels[] = $GLOBALS['TL_LANG']['EBSK']['status']['soldout'];
         }
 
-        return \sprintf(
-            '<div class="tl_content_left">%s <span class="label-info">%s%s €%s</span></div>',
+        return $this->html(\sprintf(
+            '%s <span class="label-info">%s%s €%s</span>',
             StringUtil::specialchars(Text::plain($row['title'])),
             $variants ? '&ge; ' : '',
             Hours::moneyInput($price),
             $labels ? ' · '.StringUtil::specialchars(implode(', ', $labels)) : '',
-        );
+        ));
     }
 
     // ----- category -----
 
-    #[AsCallback(table: 'tl_ebsk_category', target: 'list.sorting.child_record')]
-    public function categoryRow(array $row): string
+    #[AsCallback(table: 'tl_ebsk_category', target: 'list.label.label')]
+    public function categoryRow(array $row): RecordLabel|string
     {
         $n = (int) $this->db->fetchOne('SELECT COUNT(*) FROM tl_ebsk_dish WHERE pid = ?', [(int) $row['id']]);
 
-        return \sprintf('<div class="tl_content_left">%s <span class="label-info">%d</span></div>', StringUtil::specialchars(Text::plain($row['title'])), $n);
+        return $this->html(\sprintf('%s <span class="label-info">%d</span>', StringUtil::specialchars(Text::plain($row['title'])), $n));
     }
 
     // ----- menu -----
@@ -146,7 +153,7 @@ class DcaListener
     }
 
     #[AsCallback(table: 'tl_ebsk_menu', target: 'list.label.label')]
-    public function menuLabel(array $row, string $label): string
+    public function menuLabel(array $row): RecordLabel|string
     {
         $t = $GLOBALS['TL_LANG']['EBSK']['status'];
         if ('connected' === $row['mode']) {
@@ -164,7 +171,7 @@ class DcaListener
             );
         }
 
-        return $label.' <span class="label-info">['.StringUtil::specialchars($info).']</span>';
+        return $this->html(StringUtil::specialchars(Text::plain($row['title'])).' <span class="label-info">['.StringUtil::specialchars($info).']</span>');
     }
 
     /** Categories and the enquiry only make sense while the menu is maintained here. */
