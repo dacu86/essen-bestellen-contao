@@ -17,6 +17,14 @@ Contao-Erweiterung (Contao 5.7 und 6.0) für Restaurants. Gegenstück zum WordPr
 - **Online-Bestellung anfragen**: schickt auf Knopfdruck eine Anfrage samt der hier gepflegten Karte
   an essen-bestellen.com. Ohne diesen Knopf wird nichts übertragen.
 
+## Screenshots
+
+| | |
+|---|---|
+| ![Speisekarte auf der Website](docs/screenshots/website.png) Speisekarte und Öffnungszeiten auf der Website | ![Gerichte einer Kategorie](docs/screenshots/gerichte.png) Gerichte einer Kategorie im Backend |
+| ![Gericht bearbeiten](docs/screenshots/gericht.png) Gericht bearbeiten: Preis, Größen, Allergene, Kennzeichnungen | ![Einstellungen der Speisekarte](docs/screenshots/einstellungen.png) Einstellungen: Restaurant und Öffnungszeiten |
+| ![Online-Bestellung anfragen](docs/screenshots/anfrage.png) Online-Bestellung anfragen | |
+
 ## Aufbau
 
     src/Data/            Zeiten-Logik, eigene Karte (LocalSource), Abruf (RemoteSource), Google-Daten
