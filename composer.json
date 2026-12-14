@@ -5,7 +5,8 @@
     "keywords": ["contao", "restaurant", "speisekarte", "menu", "allergene", "öffnungszeiten", "online bestellen"],
     "homepage": "https://essen-bestellen.com",
     "license": "LGPL-3.0-or-later",
-    "authors": [{ "name": "essen-bestellen.com", "homepage": "https://essen-bestellen.com" }],
+    "support": { "source": "https://github.com/dacu86/essen-bestellen-contao", "issues": "https://github.com/dacu86/essen-bestellen-contao/issues", "docs": "https://essen-bestellen.com/partner" },
+    "authors": [{ "name": "VersaMedia UG (haftungsbeschränkt)", "homepage": "https://essen-bestellen.com" }],
     "require": {
         "php": "^8.3",
         "contao/core-bundle": "^5.7 || ^6.0",
