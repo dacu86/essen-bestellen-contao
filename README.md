@@ -101,7 +101,7 @@ neuer Schlüssel erzeugt, gilt der alte nicht mehr.
 **Wer ist für die Allergen-Angaben verantwortlich?** Der Betreiber der Website. Die Erweiterung zeigt an, was
 eingetragen wurde.
 
-Ausführliche Anleitung mit Bildern: https://essen-bestellen.com/eigene-website
+Klick-für-Klick-Anleitung mit einem Bild je Schritt: https://essen-bestellen.com/eigene-website/contao
 
 ## Aufbau
 
