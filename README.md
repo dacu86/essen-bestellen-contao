@@ -12,6 +12,8 @@ Contao-Erweiterung (Contao 5.7 und 6.0) für Restaurants. Gegenstück zum WordPr
     Bild, „heute ausverkauft“, Öffnungszeiten, abweichende Tage, Betriebsferien.
   - **Von essen-bestellen.com übernehmen** – Schlüssel eintragen, Karte, Zeiten und Bewertungen kommen
     automatisch (Abruf höchstens alle fünf Minuten, letzte gute Antwort bleibt bei Störungen stehen).
+    Extras und Auswahl eines Gerichts (Beläge, Soßen, Beilagen – mit Regel und Aufpreis) erscheinen
+    aufklappbar unter dem Gericht (ab Version 1.1.0).
 - Vier Inhaltselemente (Gruppe „Restaurant“): Speisekarte, Öffnungszeiten, Bestellknopf, Bewertungen.
 - Angaben für Suchmaschinen (schema.org: Restaurant, Menü, Öffnungszeiten, Bestellmöglichkeit).
 - **Online-Bestellung anfragen**: schickt auf Knopfdruck eine Anfrage samt der hier gepflegten Karte

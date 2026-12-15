@@ -32,6 +32,18 @@ class MenuController extends AbstractEbskController
             foreach ($c['gerichte'] as &$g) {
                 $g['merkmale'] = array_values(array_intersect(Lists::LABELS, (array) ($g['merkmale'] ?? [])));
                 $g['varianten'] = array_values(array_filter((array) ($g['varianten'] ?? []), static fn ($v) => \is_array($v) && isset($v['name'], $v['preis'])));
+                // Auswahl mit Regel (Beläge, Soßen, Beilagen …) und Extras: als Zeilen für die aufklappbare Liste unter dem Gericht
+                $named = static fn ($list) => array_values(array_filter((array) $list, static fn ($o) => \is_array($o) && '' !== (string) ($o['name'] ?? '')));
+                $options = static fn ($list) => array_map(static fn ($o) => ['name' => (string) $o['name'], 'price' => (int) ($o['preis'] ?? 0), 'from' => !empty($o['ab'])], $named($list));
+                $g['choices'] = [];
+                foreach ($named($g['auswahl'] ?? []) as $group) {
+                    if ($o = $options($group['optionen'] ?? [])) {
+                        $g['choices'][] = ['title' => (string) $group['name'], 'rule' => (string) ($group['regel'] ?? ''), 'options' => $o];
+                    }
+                }
+                if ($o = $options($g['extras'] ?? [])) {
+                    $g['choices'][] = ['title' => null, 'rule' => '', 'options' => $o];
+                }
                 $used += array_flip($g['merkmale']);
             }
             unset($g);

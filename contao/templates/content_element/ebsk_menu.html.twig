@@ -48,6 +48,16 @@
                                     {% for v in g.varianten %}<li><span>{{ v.name }}</span><span class="ebsk-dish-price">{{ price(v.preis, decimal) }}</span></li>{% endfor %}
                                 </ul>
                             {% endif %}
+                            {% if g.choices %}
+                                <details class="ebsk-choices">
+                                    <summary>{{ t.choices }}</summary>
+                                    {% for ch in g.choices %}
+                                        <p class="ebsk-choice"><strong>{{ ch.title ?? t.extras }}</strong>{% if ch.rule %} <span class="ebsk-choice-rule">({{ ch.rule }})</span>{% endif %}:
+                                            {% for o in ch.options %}{{ o.name }}{% if o.price %} <span class="ebsk-choice-price">{% set p = (o.price > 0 ? '+' : '−') ~ price(o.price|abs, decimal) %}{{ o.from ? t.from|format(p) : p }}</span>{% endif %}{{ not loop.last ? ' · ' }}{% endfor %}
+                                        </p>
+                                    {% endfor %}
+                                </details>
+                            {% endif %}
                             {% if options.allergens is defined %}
                                 {% set parts = [] %}
                                 {% if g.allergene|default %}{% set parts = parts|merge([t.allergensList|format(g.allergene|map(a => t.allergens[a]|default(a))|join(', '))]) %}{% endif %}

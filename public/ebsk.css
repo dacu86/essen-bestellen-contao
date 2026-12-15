@@ -25,6 +25,10 @@
 .ebsk .ebsk-dish-desc { margin: .2rem 0 0; color: var(--ebsk-muted); }
 .ebsk .ebsk-variants { margin-top: .35rem; }
 .ebsk .ebsk-variants li { display: flex; gap: .75rem; padding: .12rem 0; margin: 0; }
+.ebsk .ebsk-choices { margin: .35rem 0 0; font-size: .9em; }
+.ebsk .ebsk-choices summary { cursor: pointer; color: var(--ebsk-muted); padding: .2rem 0; }
+.ebsk .ebsk-choice { margin: .3rem 0 0; }
+.ebsk .ebsk-choice-rule, .ebsk .ebsk-choice-price { color: var(--ebsk-muted); white-space: nowrap; }
 .ebsk .ebsk-dish-allergens { margin: .35rem 0 0; font-size: .82em; color: var(--ebsk-muted); }
 .ebsk-dish.is-soldout .ebsk-dish-name, .ebsk-dish.is-soldout .ebsk-dish-price, .ebsk-dish.is-soldout .ebsk-dish-desc { opacity: .55; }
 
